@@ -1,0 +1,66 @@
+:root{
+  --bg:#0f1724;
+  --device-bg:linear-gradient(180deg,#0b1220 0%, #07101a 100%);
+  --screen:#0b1220;
+  --glass: rgba(255,255,255,0.03);
+  --accent: #6ee7b7;
+  --muted: #94a3b8;
+  --card: rgba(255,255,255,0.03);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+html,body{height:100%;margin:0;background:var(--bg);color:#000}
+
+/* Full-page background using the provided iPhone image */
+body{background-image: url('iphone 16 png.png');background-size:cover;background-position:center;background-repeat:no-repeat;overflow-y:auto}
+
+/* Overlay to improve content contrast over the background image */
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(rgba(2,6,23,0.6), rgba(2,6,23,0.6));pointer-events:none}
+
+/* Center page */
+.page{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:32px;box-sizing:border-box}
+
+/* App container displayed over the background */
+.app{width:100%;max-width:760px;padding:20px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px}
+.app .card{background:rgba(255,255,255,0.95);border-radius:12px;padding:20px;box-shadow: 0 10px 40px rgba(2,6,23,0.25);flex:1;overflow:visible}
+.app header.brand{background:transparent;padding:0;margin-bottom:6px}
+.app .logo{box-shadow:none;background:linear-gradient(135deg,#ffffff,#f0f0f0)}
+.app h1,.app p,.app .info,.app .spec{color:#000}
+
+
+
+/* Camera pill / notch */
+.notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);height:34px;padding:4px 14px;border-radius:20px;background:rgba(0,0,0,0.35);display:flex;align-items:center;gap:8px}
+.notch .dot{width:18px;height:18px;border-radius:999px;background:radial-gradient(circle at 30% 30%,#fff2,#000);box-shadow:0 1px 2px rgba(0,0,0,0.6) inset}
+
+/* Screen area */
+.screen{flex:1;width:100%;background:var(--screen);border-radius:28px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+
+header.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--accent);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+h1{margin:0;font-size:18px;letter-spacing:-0.2px}
+p.lead{margin:0;color:var(--muted);font-size:13px}
+
+/* Card with explanation */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:16px;box-shadow: 0 10px 30px rgba(2,6,23,0.45);flex:1;overflow:auto}
+.card h2{margin:0 0 8px 0;font-size:16px}
+.card p{margin:0 0 12px 0;line-height:1.4}
+.specs{display:flex;gap:10px;flex-wrap:wrap}
+.spec{background:var(--glass);padding:8px 10px;border-radius:10px;font-size:12px;color:var(--muted)}
+
+footer.contact{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.contact .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.contact .info{font-size:13px;color:#000}
+.contact .btns{display:flex;gap:8px}
+button.copy{border:0;padding:8px 10px;border-radius:10px;background:linear-gradient(90deg,#0ea5a9,#06b6d4);color:#042027;font-weight:600;cursor:pointer}
+
+/* Small device shadow & surroundings */
+.scene{display:flex;flex-direction:column;align-items:center}
+.caption{margin-top:12px;color:var(--muted);font-size:13px}
+
+/* Responsive: scale down when not enough space */
+@media(max-width:420px){.device{transform:scale(.9)} }
+@media(max-width:360px){.device{transform:scale(.82)} }
+
+/* Replacement image that appears when mockup is hidden */
+/* legacy replacement-image removed: using full-page background now */
